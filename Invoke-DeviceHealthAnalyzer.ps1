@@ -9,7 +9,7 @@
     1.0.0
 
 .AUTHOR
-    Richard Rex
+    Richard Rex J
 
 .NOTES
     GitHub:
@@ -22,31 +22,31 @@ $ErrorActionPreference = 'Stop'
 
 #region Global Variables
 
-$Script:EDHARoot = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Script:DHARoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 
-$Script:ModuleRoot = Join-Path $EDHARoot "Modules"
+$Script:ModuleRoot = Join-Path $DHARoot "Modules"
 
-$Script:ConfigRoot = Join-Path $EDHARoot "Config"
+$Script:ConfigRoot = Join-Path $DHARoot "Config"
 
-$Script:LogRoot = Join-Path $EDHARoot "Logs"
+$Script:LogRoot = Join-Path $DHARoot "Logs"
 
-$Script:ReportRoot = Join-Path $EDHARoot "Reports"
+$Script:ReportRoot = Join-Path $DHARoot "Reports"
 
 #endregion
 
 #region Banner
 
-function Show-EDHABanner {
+function Show-DHABanner {
 
     Clear-Host
 
     Write-Host ""
     Write-Host "============================================================" -ForegroundColor Cyan
-    Write-Host "      Enterprise Device Health Analyzer (EDHA)" -ForegroundColor Cyan
+    Write-Host "      Enterprise Device Health Analyzer (DHA)" -ForegroundColor Cyan
     Write-Host "============================================================" -ForegroundColor Cyan
     Write-Host ""
     Write-Host "Version : 1.0.0"
-    Write-Host "Author  : Richard Rex"
+    Write-Host "Author  : Richard Rex J"
     Write-Host "Started : $(Get-Date)"
     Write-Host ""
 
@@ -56,22 +56,22 @@ function Show-EDHABanner {
 
 #region Module Loader
 
-function Import-EDHAModules {
+function Import-DHAModules {
 
     $Modules = @(
-        "Core\EDHA.Models.psm1",
-        "Core\EDHA.Logging.psm1",
-        "Core\EDHA.Console.psm1",
-        "Core\EDHA.Utilities.psm1",
-        "Core\EDHA.Score.psm1",
+        "Core\DHA.Models.psm1",
+        "Core\DHA.Logging.psm1",
+        "Core\DHA.Console.psm1",
+        "Core\DHA.Utilities.psm1",
+        "Core\DHA.Score.psm1",
 
-        "Windows\EDHA.Windows.psm1",
-        "SCCM\EDHA.SCCM.psm1",
-        "Intune\EDHA.Intune.psm1",
-        "WorkspaceOne\EDHA.WorkspaceOne.psm1",
+        "Windows\DHA.Windows.psm1",
+        "SCCM\DHA.SCCM.psm1",
+        "Intune\DHA.Intune.psm1",
+        "WorkspaceOne\DHA.WorkspaceOne.psm1",
 
-        "Reporting\EDHA.Reporting.psm1",
-        "Remediation\EDHA.Remediation.psm1"
+        "Reporting\DHA.Reporting.psm1",
+        "Remediation\DHA.Remediation.psm1"
     )
 
     foreach ($Module in $Modules) {
@@ -97,12 +97,12 @@ function Import-EDHAModules {
 
 #region Framework
 
-function Initialize-EDHA {
+function Initialize-DHA {
 
     New-Item -ItemType Directory -Force -Path $LogRoot | Out-Null
     New-Item -ItemType Directory -Force -Path $ReportRoot | Out-Null
 
-    $Global:EDHA = [ordered]@{
+    $Global:DHA = [ordered]@{
 
         Version = "1.0.0"
 
@@ -126,18 +126,18 @@ function Initialize-EDHA {
 
 try {
 
-    Show-EDHABanner
+    Show-DHABanner
 
-    Initialize-EDHA
+    Initialize-DHA
 
-    Import-EDHAModules
+    Import-DHAModules
 
     Write-Host ""
     Write-Host "Loading configuration..." -ForegroundColor Green
 
     Initialize-Logging
 
-    Write-EDHALog "Framework initialized." "INFO"
+    Write-DHALog "Framework initialized." "INFO"
 
     Write-Host ""
     Write-Host "Starting Device Analysis..." -ForegroundColor Cyan
